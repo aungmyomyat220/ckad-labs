@@ -42,6 +42,11 @@
           "file": "connect",
           "target": "/usr/local/bin",
           "chmod": "+x"
+        },
+        {
+          "file": "reset-task",
+          "target": "/usr/local/bin",
+          "chmod": "+x"
         }
       ]
     }

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Prepares one task of this session again and removes the work done in it: reset-task <1-3>
+export HOME=/root LAB_ANY_CLUSTER=1
+case "${1:-}" in
+  1) lab=l3-1 ;;
+  2) lab=l3-2 ;;
+  3) lab=l3-3 ;;
+  *) echo "Usage: reset-task <1-3>"; exit 1 ;;
+esac
+cd /root && exec bash /opt/ckad/lab.sh "$lab" setup

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Prepares the lab again and removes the work done in it.
+export HOME=/root LAB_ANY_CLUSTER=1
+cd /root && exec bash /opt/ckad/lab.sh l3-3 setup
