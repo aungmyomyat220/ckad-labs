@@ -12,4 +12,4 @@ Pod တစ်ခုထဲက container တွေက volume ကို မျှ�
 
 [Kubernetes docs: Sidecar containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
 
-App ကို ပြန်သွားပြီး **Mark as done** နှိပ်ပါ။
+App မှာ Done ဖြစ်မဖြစ် ကြည့်ပါ။ မဖြစ်သေးရင် app ထဲက `connect ...` command ကို ဒီ terminal မှာ run ပါ။

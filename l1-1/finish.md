@@ -12,4 +12,4 @@ Job က အလုပ်ပြီးတဲ့အထိ Pod ကို run ပေ�
 
 [Kubernetes docs: Jobs](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
 
-App ကို ပြန်သွားပြီး **Mark as done** နှိပ်ပါ။
+App မှာ Done ဖြစ်မဖြစ် ကြည့်ပါ။ မဖြစ်သေးရင် app ထဲက `connect ...` command ကို ဒီ terminal မှာ run ပါ။

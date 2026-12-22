@@ -4,7 +4,10 @@ export HOME=/root LAB_ANY_CLUSTER=1 LAB_WAIT="${LAB_WAIT:-10}"
 case "${1:-}" in
   1) lab=l5-1; export LAB_PASSED="Press CHECK to go to task 2." ;;
   2) lab=l5-2; export LAB_PASSED="Press CHECK to go to task 3." ;;
-  3) lab=l5-3; export LAB_PASSED="Press CHECK to finish, then press Mark as done in the app." ;;
+  3) lab=l5-3; export LAB_PASSED="Press CHECK to finish." ;;
   *) echo "Usage: check <1-3>"; exit 1 ;;
 esac
-exec bash /opt/ckad/lab.sh "$lab" check
+bash /opt/ckad/lab.sh "$lab" check || exit 1
+echo "$lab" >>/opt/ckad/passed
+bash /usr/local/bin/connect
+exit 0

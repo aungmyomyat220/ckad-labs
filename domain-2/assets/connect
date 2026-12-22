@@ -1,0 +1,21 @@
+#!/bin/bash
+# Tells the app which tasks passed their check. build-killercoda.mjs copies it into every scenario as "connect".
+#   connect <code>   saves the code that the app shows, and sends the tasks that passed already
+#   connect          sends them again; "check" runs this after each pass
+APP="${ACA_URL:-https://aws-academy-rho.vercel.app}"
+DIR=/opt/ckad # check adds each passed task to $DIR/passed
+code="${1:-$(cat "$DIR/code" 2>/dev/null)}"
+if [ -z "$code" ]; then
+  echo "⚠️  The app is not connected, so this pass is not recorded yet."
+  echo "   Copy the connect command from the app and run it here. Passed tasks are then recorded."
+  exit 1
+fi
+labs="$(sort -u "$DIR/passed" 2>/dev/null | tr '\n' ' ')"
+status="$(curl -sS -m 15 --retry 2 -o /dev/null -w '%{http_code}' --data-urlencode "code=$code" --data-urlencode "labs=$labs" "$APP/api/labs" 2>/dev/null)"
+case "$status" in
+  200)
+    printf '%s' "$code" >"$DIR/code"; rm -f "$DIR/passed"
+    if [ -n "$labs" ]; then echo "✅ Recorded in the app: $labs"; else echo "✅ Connected. Tasks are recorded in the app when CHECK passes."; fi ;;
+  401) echo "❌ This code is wrong or has expired. Copy the connect command from the app again."; exit 1 ;;
+  *) echo "❌ Could not reach the app (${status:-no answer}). Run connect again in a minute."; exit 1 ;;
+esac

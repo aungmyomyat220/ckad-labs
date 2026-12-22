@@ -12,4 +12,4 @@ Pod ကို NetworkPolicy တစ်ခု ရွေးလိုက်တာန
 
 [Kubernetes docs: Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 
-App ကို ပြန်သွားပြီး **Mark as done** နှိပ်ပါ။
+App မှာ Done ဖြစ်မဖြစ် ကြည့်ပါ။ မဖြစ်သေးရင် app ထဲက `connect ...` command ကို ဒီ terminal မှာ run ပါ။

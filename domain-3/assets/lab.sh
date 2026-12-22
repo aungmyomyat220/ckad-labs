@@ -605,7 +605,7 @@ main() {
       echo "Checking lab $ID (this can take up to a minute)..."
       "check_$fn"
       echo
-      if [ $FAIL -eq 0 ]; then printf '%s\n' "${G}${B}All $PASS checks passed 🎉${N} ${LAB_PASSED:-Go back to the app and press Mark as done.}"
+      if [ $FAIL -eq 0 ]; then printf '%s\n' "${G}${B}All $PASS checks passed 🎉${N} ${LAB_PASSED:-}"
       else printf '%s\n' "${B}$PASS of $((PASS + FAIL)) checks passed.${N} Fix the ❌ lines and run check again."; exit 1; fi ;;
     cleanup) need_cluster; remove; echo "Lab $ID is cleaned up." ;;
     *) die "Unknown step '$cmd'. Use setup, check or cleanup." ;;

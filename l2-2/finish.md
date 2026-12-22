@@ -12,4 +12,4 @@ Service က selector ကိုက်တဲ့ Pod အားလုံးကို
 
 [Kubernetes docs: Canary deployments](https://kubernetes.io/docs/concepts/workloads/management/#canary-deployments)
 
-App ကို ပြန်သွားပြီး **Mark as done** နှိပ်ပါ။
+App မှာ Done ဖြစ်မဖြစ် ကြည့်ပါ။ မဖြစ်သေးရင် app ထဲက `connect ...` command ကို ဒီ terminal မှာ run ပါ။

@@ -12,4 +12,4 @@ Kustomize က base YAML ကို မပြင်ဘဲ environment အလို
 
 [Kubernetes docs: Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
 
-App ကို ပြန်သွားပြီး **Mark as done** နှိပ်ပါ။
+App မှာ Done ဖြစ်မဖြစ် ကြည့်ပါ။ မဖြစ်သေးရင် app ထဲက `connect ...` command ကို ဒီ terminal မှာ run ပါ။

@@ -12,4 +12,4 @@ Root မဟုတ်တဲ့ user နဲ့ run ပြီး မလိုတဲ
 
 [Kubernetes docs: Security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
 
-App ကို ပြန်သွားပြီး **Mark as done** နှိပ်ပါ။
+App မှာ Done ဖြစ်မဖြစ် ကြည့်ပါ။ မဖြစ်သေးရင် app ထဲက `connect ...` command ကို ဒီ terminal မှာ run ပါ။
