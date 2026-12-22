@@ -1,0 +1,47 @@
+{
+  "title": "CKAD Domain 2: Application Deployment",
+  "description": "3 CKAD tasks in one session · 30 minutes",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "foreground": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Task 1 of 3: Roll back a broken update",
+        "text": "task1/task.md",
+        "verify": "task1/verify.sh"
+      },
+      {
+        "title": "Task 2 of 3: Release a canary version",
+        "text": "task2/task.md",
+        "verify": "task2/verify.sh"
+      },
+      {
+        "title": "Task 3 of 3: Build a Kustomize overlay",
+        "text": "task3/task.md",
+        "verify": "task3/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "lab.sh",
+          "target": "/opt/ckad",
+          "chmod": "+x"
+        },
+        {
+          "file": "check",
+          "target": "/usr/local/bin",
+          "chmod": "+x"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

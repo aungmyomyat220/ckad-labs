@@ -1,0 +1,47 @@
+{
+  "title": "CKAD Domain 1: Application Design and Build",
+  "description": "3 CKAD tasks in one session · 28 minutes",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "foreground": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Task 1 of 3: Run a Job and a CronJob",
+        "text": "task1/task.md",
+        "verify": "task1/verify.sh"
+      },
+      {
+        "title": "Task 2 of 3: Add a log sidecar container",
+        "text": "task2/task.md",
+        "verify": "task2/verify.sh"
+      },
+      {
+        "title": "Task 3 of 3: Fix a Pod stuck on its volume",
+        "text": "task3/task.md",
+        "verify": "task3/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "lab.sh",
+          "target": "/opt/ckad",
+          "chmod": "+x"
+        },
+        {
+          "file": "check",
+          "target": "/usr/local/bin",
+          "chmod": "+x"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
