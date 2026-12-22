@@ -1,0 +1,37 @@
+{
+  "title": "Add a log sidecar container",
+  "description": "CKAD lab · Medium · 10 minutes",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "foreground": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Solve the task",
+        "text": "task.md",
+        "verify": "assets/check"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "lab.sh",
+          "target": "/opt/ckad",
+          "chmod": "+x"
+        },
+        {
+          "file": "check",
+          "target": "/usr/local/bin",
+          "chmod": "+x"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

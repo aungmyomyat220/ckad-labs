@@ -1,0 +1,4 @@
+#!/bin/bash
+# Checks the lab. The Check button runs this; type "check" in the terminal to see which parts are missing.
+export HOME=/root LAB_ANY_CLUSTER=1 LAB_WAIT="${LAB_WAIT:-10}"
+exec bash /opt/ckad/lab.sh l4-3 check
