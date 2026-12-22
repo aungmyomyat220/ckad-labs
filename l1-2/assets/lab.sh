@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CKAD lab runner: prepares a lab in your practice cluster, checks your work and cleans up.
-#   curl -fsSL <site>/labs/lab.sh | bash -s -- <lab> <setup|check|cleanup>
-# Needs kubectl and a local cluster. Written for bash 3.2, the version macOS ships.
+#   bash ckad-lab.sh <lab> <setup|check|cleanup>
+# build-killercoda.mjs copies it into every Killercoda scenario as /opt/ckad/lab.sh. Needs kubectl and a practice cluster.
 # Tasks, hints and solutions are in src/data/ckad-labs.ts; keep the ids and names in step.
 set -u
 
@@ -564,7 +564,7 @@ namespace() {
 }
 
 need_cluster() {
-  command -v kubectl >/dev/null || die "kubectl is not installed. See the Labs page for the one-time setup."
+  command -v kubectl >/dev/null || die "kubectl is not installed."
   local ctx; ctx="$(kubectl config current-context 2>/dev/null)"
   case "$ctx" in
     minikube | kind-* | k3d-* | docker-desktop | rancher-desktop | orbstack | colima*) ;;
@@ -589,7 +589,7 @@ remove() {
 
 main() {
   ID="${1:-}"; local cmd="${2:-}"
-  has "$LABS" "$ID" && [ -n "$ID" ] || die "Usage: bash -s -- <lab> <setup|check|cleanup>   Labs: $LABS"
+  has "$LABS" "$ID" && [ -n "$ID" ] || die "Usage: bash ckad-lab.sh <lab> <setup|check|cleanup>   Labs: $LABS"
   NS="$(namespace "$ID")"; local fn="${ID/-/_}"
   case "$cmd" in
     setup)
